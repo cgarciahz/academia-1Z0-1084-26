@@ -2398,3 +2398,126 @@ dialog.glossary-dialog {
   box-shadow: none;
   cursor: default;
 }
+
+/* Playable 3D Space Pilot Game (Three.js) */
+.runner3d-card {
+  background: #ffffff;
+  border: 3px solid #c7d2fe;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.runner3d-mission-banner {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 0.85rem 1.15rem;
+  text-align: center;
+}
+
+.runner3d-mission-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #bae6fd;
+  margin-bottom: 0.25rem;
+}
+
+.runner3d-mission-text {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+}
+
+.runner3d-stage-wrap {
+  position: relative;
+  height: 370px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #312e81;
+  background: #0b1026;
+}
+
+.runner3d-canvas {
+  width: 100%;
+  height: 370px;
+  cursor: pointer;
+}
+
+.runner3d-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 16, 38, 0.78);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  gap: 0.7rem;
+}
+
+.runner3d-overlay h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.runner3d-overlay p {
+  margin: 0;
+  max-width: 48ch;
+  color: #e2e8f0;
+}
+
+.runner3d-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.btn-lane-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.6rem;
+  border-radius: 14px;
+  border: 2.5px solid #818cf8;
+  background: #eef2ff;
+  color: #312e81;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.12s, background-color 0.2s;
+}
+
+.btn-lane-ctrl:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.runner3d-feedback {
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.runner3d-feedback.ok {
+  background: #ecfdf5;
+  border: 2px solid #6ee7b7;
+  color: #065f46;
+}
+
+.runner3d-feedback.fail {
+  background: #fff1f2;
+  border: 2px solid #fda4af;
+  color: #9f1239;
+}

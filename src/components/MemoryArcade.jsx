@@ -9,6 +9,7 @@ import {
   TrapHunterGame
 } from './ExamArcadeGames';
 import Arcade3DStage from './Arcade3DStage';
+import CloudRunner3DGame from './CloudRunner3DGame';
 
 const HERO_CHALLENGES = [
   {
@@ -64,6 +65,7 @@ const HERO_CHALLENGES = [
 ];
 
 const GAME_TABS = [
+  { id: 'runner3d', label: '🛸 Piloto 3D (Three.js)' },
   { id: 'hospital', label: '🏥 Hospital de la Nube' },
   { id: 'twins', label: '⚖️ Duelo de Gemelos' },
   { id: 'lego', label: '🧱 Bloques LEGO CLI' },
@@ -74,7 +76,7 @@ const GAME_TABS = [
 ];
 
 export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
-  const [gameTab, setGameTab] = useState('hospital');
+  const [gameTab, setGameTab] = useState('runner3d');
   const [stageMood, setStageMood] = useState('idle');
   const [stageStreak, setStageStreak] = useState(0);
 
@@ -151,7 +153,9 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
         </div>
       </div>
 
-      <Arcade3DStage activeGame={gameTab} mood={stageMood} streak={stageStreak} />
+      {gameTab !== 'runner3d' && (
+        <Arcade3DStage activeGame={gameTab} mood={stageMood} streak={stageStreak} />
+      )}
 
       <div className="arcade-tabs-wrap" role="tablist" aria-label="Elegir minijuego">
         {GAME_TABS.map((tab) => (
@@ -167,6 +171,8 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
           </button>
         ))}
       </div>
+
+      {gameTab === 'runner3d' && <CloudRunner3DGame onScoreEarned={onNewArcadeScore} />}
 
       {gameTab === 'hospital' && (
         <CloudHospitalGame onScoreEarned={onNewArcadeScore} onReact={handleStageReact} />
