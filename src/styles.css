@@ -2170,3 +2170,231 @@ dialog.glossary-dialog {
   gap: 0.6rem;
   flex-wrap: wrap;
 }
+
+/* Three.js 3D Arcade Stage */
+.arcade-3d-wrap {
+  position: relative;
+  height: 160px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #eef2ff 0%, #dbeafe 55%, #fce7f3 100%);
+  border: 3px solid #c7d2fe;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1rem;
+}
+
+.arcade-3d-canvas {
+  width: 100%;
+  height: 160px;
+}
+
+.arcade-3d-overlay {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.75rem;
+  pointer-events: none;
+}
+
+.arcade-3d-pill {
+  background: rgba(255, 255, 255, 0.9);
+  color: #3730a3;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid #c7d2fe;
+}
+
+.arcade-tabs-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Hospital de la Nube */
+.hearts-bar {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.hospital-monitor {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 2.5px solid #fda4af;
+  border-radius: 18px;
+  padding: 1.15rem 1.3rem;
+}
+
+.alarm-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: #e11d48;
+  color: #ffffff;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.hospital-symptom {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #881337;
+}
+
+/* Duelo de Gemelos & Cazador de Trampas */
+.twin-boxes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.twin-box-btn,
+.trap-vote-btn {
+  min-height: 92px;
+  border-radius: 18px;
+  border: 3px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ink-main);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.16s, border-color 0.2s, background-color 0.2s;
+}
+
+.twin-box-btn.left {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.twin-box-btn.right {
+  background: #fdf2f8;
+  border-color: #f9a8d4;
+}
+
+.trap-vote-btn.truth {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.trap-vote-btn.myth {
+  background: #fff1f2;
+  border-color: #fda4af;
+  color: #9f1239;
+}
+
+.twin-box-btn:hover:not(:disabled),
+.trap-vote-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.twin-box-btn.win,
+.trap-vote-btn.win {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.twin-box-btn.lose,
+.trap-vote-btn.lose {
+  background: #f43f5e;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.trap-statement-box {
+  background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+  border: 2.5px solid #fcd34d;
+  border-radius: 18px;
+  padding: 1.4rem;
+  text-align: center;
+}
+
+.trap-statement-text {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  color: #78350f;
+}
+
+/* LEGO Command Builder */
+.lego-terminal {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border: 3px solid #334155;
+}
+
+.lego-terminal.right {
+  border-color: #10b981;
+}
+
+.lego-terminal.wrong {
+  border-color: #f43f5e;
+}
+
+.terminal-prompt {
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+.terminal-placeholder {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.lego-placed-chip {
+  background: #4f46e5;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.lego-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.lego-block-btn {
+  border: 2.5px solid #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #f59e0b;
+  transition: transform 0.14s, opacity 0.2s;
+}
+
+.lego-block-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.lego-block-btn.used {
+  opacity: 0.3;
+  box-shadow: none;
+  cursor: default;
+}

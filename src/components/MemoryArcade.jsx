@@ -2,6 +2,13 @@ import { useState } from 'react';
 import { Zap, Trophy } from 'lucide-react';
 import { fireBigCelebration, fireMiniConfetti } from '../utils/confetti';
 import { BalloonPopGame, RocketSpellerGame } from './DictionaryGames';
+import {
+  CloudHospitalGame,
+  TwinDuelGame,
+  LegoCommandGame,
+  TrapHunterGame
+} from './ExamArcadeGames';
+import Arcade3DStage from './Arcade3DStage';
 
 const HERO_CHALLENGES = [
   {
@@ -56,8 +63,20 @@ const HERO_CHALLENGES = [
   }
 ];
 
+const GAME_TABS = [
+  { id: 'hospital', label: '🏥 Hospital de la Nube' },
+  { id: 'twins', label: '⚖️ Duelo de Gemelos' },
+  { id: 'lego', label: '🧱 Bloques LEGO CLI' },
+  { id: 'traps', label: '💣 Cazador de Trampas' },
+  { id: 'balloons', label: '🎈 Explota el Globo' },
+  { id: 'rocket', label: '🚀 Arma la Sigla' },
+  { id: 'hero', label: '⚡ Superhéroe al Rescate' }
+];
+
 export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
-  const [gameTab, setGameTab] = useState('balloons'); // balloons | rocket | hero
+  const [gameTab, setGameTab] = useState('hospital');
+  const [stageMood, setStageMood] = useState('idle');
+  const [stageStreak, setStageStreak] = useState(0);
 
   const [heroRound, setHeroRound] = useState(0);
   const [heroDeck, setHeroDeck] = useState(() =>
@@ -68,6 +87,17 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
   const [heroFeedback, setHeroFeedback] = useState(null);
   const [heroDone, setHeroDone] = useState(false);
 
+  const handleStageReact = (mood, nextStreak = 0) => {
+    setStageMood(mood);
+    setStageStreak(nextStreak);
+  };
+
+  const handleTabChange = (id) => {
+    setGameTab(id);
+    setStageMood('idle');
+    setStageStreak(0);
+  };
+
   const resetHeroGame = () => {
     setHeroDeck([...HERO_CHALLENGES].sort(() => Math.random() - 0.5));
     setHeroRound(0);
@@ -75,6 +105,7 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
     setStreak(0);
     setHeroFeedback(null);
     setHeroDone(false);
+    handleStageReact('idle', 0);
   };
 
   const currentHero = heroDeck[heroRound];
@@ -89,11 +120,13 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
     setStreak(nextStreak);
     setHeroScore(nextScore);
     setHeroFeedback({ isOk, answer: currentHero.answer, pointsEarned });
+    handleStageReact(isOk ? 'win' : 'wrong', nextStreak);
 
     if (isOk) fireMiniConfetti();
 
     setTimeout(() => {
       setHeroFeedback(null);
+      handleStageReact('idle', nextStreak);
       if (heroRound + 1 < heroDeck.length) {
         setHeroRound((r) => r + 1);
       } else {
@@ -109,45 +142,44 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
       <div className="section-heading-row">
         <div>
           <h2 id="arcade-heading" className="section-title">
-            🎮 Arcade Infantil de Juegos OCI
+            🎮 Arcade 3D de Juegos OCI (7 Minijuegos Anti-Reprobación)
           </h2>
           <p className="section-desc">
-            Aprende y digiere cada sigla jugando sin aburrirte. Tu récord en Arcade:{' '}
-            <strong>{bestArcadeScore || 0} pts</strong> 🏆
+            Entrena troubleshooting, gemelos del examen, comandos CLI y trampas de Oracle con mundo
+            3D interactivo en Three.js. Tu récord: <strong>{bestArcadeScore || 0} pts</strong> 🏆
           </p>
-        </div>
-
-        <div className="filter-pills" role="tablist" aria-label="Elegir minijuego">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={gameTab === 'balloons'}
-            className={`filter-pill ${gameTab === 'balloons' ? 'active' : ''}`}
-            onClick={() => setGameTab('balloons')}
-          >
-            🎈 Explota el Globo
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={gameTab === 'rocket'}
-            className={`filter-pill ${gameTab === 'rocket' ? 'active' : ''}`}
-            onClick={() => setGameTab('rocket')}
-          >
-            🚀 Arma la Sigla
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={gameTab === 'hero'}
-            className={`filter-pill ${gameTab === 'hero' ? 'active' : ''}`}
-            onClick={() => setGameTab('hero')}
-          >
-            ⚡ Superhéroe al Rescate
-          </button>
         </div>
       </div>
 
+      <Arcade3DStage activeGame={gameTab} mood={stageMood} streak={stageStreak} />
+
+      <div className="arcade-tabs-wrap" role="tablist" aria-label="Elegir minijuego">
+        {GAME_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={gameTab === tab.id}
+            className={`filter-pill ${gameTab === tab.id ? 'active' : ''}`}
+            onClick={() => handleTabChange(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {gameTab === 'hospital' && (
+        <CloudHospitalGame onScoreEarned={onNewArcadeScore} onReact={handleStageReact} />
+      )}
+      {gameTab === 'twins' && (
+        <TwinDuelGame onScoreEarned={onNewArcadeScore} onReact={handleStageReact} />
+      )}
+      {gameTab === 'lego' && (
+        <LegoCommandGame onScoreEarned={onNewArcadeScore} onReact={handleStageReact} />
+      )}
+      {gameTab === 'traps' && (
+        <TrapHunterGame onScoreEarned={onNewArcadeScore} onReact={handleStageReact} />
+      )}
       {gameTab === 'balloons' && <BalloonPopGame onScoreEarned={onNewArcadeScore} />}
       {gameTab === 'rocket' && <RocketSpellerGame onScoreEarned={onNewArcadeScore} />}
 
