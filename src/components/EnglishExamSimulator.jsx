@@ -38,15 +38,17 @@ export default function EnglishExamSimulator({ bestScore, onCompleteExam }) {
     return () => clearInterval(timer);
   }, [mode, timedMode]);
 
-  const startExam = (isTimed) => {
-    const shuffled = [...ENGLISH_EXAM_QUESTIONS].sort(() => Math.random() - 0.5);
+  const startExam = (count, isTimed) => {
+    const shuffled = [...ENGLISH_EXAM_QUESTIONS]
+      .sort(() => Math.random() - 0.5)
+      .slice(0, Math.min(count, ENGLISH_EXAM_QUESTIONS.length));
     setQuestions(shuffled);
     setTimedMode(isTimed);
     setCurrentIdx(0);
     setSelectedIdx(null);
     setShowTranslation(false);
     setAnswers([]);
-    setSecondsLeft(35 * 60);
+    setSecondsLeft(count >= 50 ? 90 * 60 : count >= 25 ? 45 * 60 : 25 * 60);
     setMode('running');
   };
 
@@ -90,13 +92,17 @@ export default function EnglishExamSimulator({ bestScore, onCompleteExam }) {
           </div>
 
           <div className="exam-start-actions">
-            <button type="button" className="btn-primary-action" onClick={() => startExam(false)}>
+            <button type="button" className="btn-secondary-action" onClick={() => startExam(15, false)}>
               <Languages size={18} aria-hidden="true" />
-              <span>Empezar Modo Práctica (sin reloj)</span>
+              <span>Práctica Rápida (15 preguntas)</span>
             </button>
-            <button type="button" className="btn-mock-exam" onClick={() => startExam(true)}>
+            <button type="button" className="btn-primary-action" onClick={() => startExam(25, false)}>
+              <Languages size={18} aria-hidden="true" />
+              <span>Práctica Media (25 preguntas)</span>
+            </button>
+            <button type="button" className="btn-mock-exam" onClick={() => startExam(50, true)}>
               <Clock size={18} aria-hidden="true" />
-              <span>Empezar Simulacro Cronometrado (35 min)</span>
+              <span>Examen Oficial Completo (50 preguntas · 90 min)</span>
             </button>
           </div>
         </div>
@@ -122,7 +128,11 @@ export default function EnglishExamSimulator({ bestScore, onCompleteExam }) {
           </p>
 
           <div className="result-actions">
-            <button type="button" className="btn-primary-action" onClick={() => startExam(timedMode)}>
+            <button
+              type="button"
+              className="btn-primary-action"
+              onClick={() => startExam(questions.length, timedMode)}
+            >
               <RotateCcw size={16} aria-hidden="true" />
               <span>Repetir simulacro mezclado</span>
             </button>

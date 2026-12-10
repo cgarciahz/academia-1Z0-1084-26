@@ -498,5 +498,717 @@ export const ENGLISH_EXAM_QUESTIONS = [
       'OKE Virtual Nodes provide a serverless Kubernetes experience where Oracle manages the underlying node infrastructure and OS patching.',
     explanationEsKid:
       '¡Exacto! Virtual Nodes es el taxi mágico de Kubernetes: Oracle cuida el motor y tú solo pagas por los asientos de tus Pods.'
+  },
+  {
+    id: 'en-21',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'You are deploying a distributed database cluster on OKE where each Pod requires a stable, predictable hostname (`db-0`, `db-1`), ordered startup, and its own dedicated PersistentVolumeClaim. Which Kubernetes workload controller should you use?',
+    questionEs:
+      'Vas a desplegar un clúster de base de datos distribuida en OKE donde cada Pod necesita un nombre estable y predecible (`db-0`, `db-1`), arranque ordenado y su propio PersistentVolumeClaim dedicado. ¿Qué controlador de Kubernetes debes usar?',
+    optionsEn: ['Deployment', 'StatefulSet', 'DaemonSet', 'CronJob'],
+    optionsEs: ['Deployment', 'StatefulSet', 'DaemonSet', 'CronJob'],
+    correctIndex: 1,
+    explanationEn:
+      'StatefulSets provide stable network identities, ordered deployment/scaling, and dedicated persistent storage per Pod replica.',
+    explanationEsKid:
+      '¡Exacto! StatefulSet es como cuartos de hotel numerados (0, 1, 2) donde cada huésped guarda su propia maleta fija.'
+  },
+  {
+    id: 'en-22',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'Your security team requires a log-collection agent Pod to run automatically on every single OKE Managed Worker Node in the cluster, including any new nodes added later. Which Kubernetes object achieves this?',
+    questionEs:
+      'Tu equipo de seguridad exige que un Pod agente de recolección de logs corra automáticamente en CADA Worker Node gestionado de OKE, incluyendo los nuevos nodos que se agreguen después. ¿Qué objeto de Kubernetes logra esto?',
+    optionsEn: ['DaemonSet', 'ReplicaSet', 'ConfigMap', 'Ingress'],
+    optionsEs: ['DaemonSet', 'ReplicaSet', 'ConfigMap', 'Ingress'],
+    correctIndex: 0,
+    explanationEn:
+      'A DaemonSet ensures that exactly one copy of a Pod runs on every matching Worker Node in the cluster.',
+    explanationEsKid:
+      '¡Súper! DaemonSet pone un guardia de seguridad parado obligatoriamente en cada barco (Worker Node).'
+  },
+  {
+    id: 'en-23',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'A CPU-intensive Oracle Function written in Python is running slowly and hitting timeouts, even though it uses very little RAM. How do you allocate more CPU power to the function in OCI Functions?',
+    questionEs:
+      'Una Oracle Function con mucho cálculo de CPU en Python corre lento y llega al timeout, aunque usa muy poca RAM. ¿Cómo le asignas más potencia de CPU en OCI Functions?',
+    optionsEn: [
+      'Increase the allocated memory size of the function (e.g., from 256 MB to 1024 MB).',
+      'Attach a Bare Metal Compute instance to the function.',
+      'Enable CORS on the API Gateway.',
+      'Move func.yaml into OCI Streaming.'
+    ],
+    optionsEs: [
+      'Aumentar el tamaño de memoria asignada a la función (ej. de 256 MB a 1024 MB).',
+      'Conectar una instancia Bare Metal a la función.',
+      'Activar CORS en el API Gateway.',
+      'Mover func.yaml hacia OCI Streaming.'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'In OCI Functions, CPU and network throughput scale proportionally with the configured memory size; there is no separate CPU slider.',
+    explanationEsKid:
+      '¡Truco clave! En OCI Functions, mientras más grande la mochila (RAM), más fuerte es el cerebro (CPU) de tu función automáticamente.'
+  },
+  {
+    id: 'en-24',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'You want to pass a non-sensitive configuration parameter (`LOG_LEVEL=DEBUG`) to all functions inside an OCI Functions application without rebuilding the Docker images. Which Fn CLI command should you run?',
+    questionEs:
+      'Quieres pasar un parámetro de configuración no sensible (`LOG_LEVEL=DEBUG`) a todas las funciones de una aplicación de OCI Functions sin recompilar las imágenes Docker. ¿Qué comando de Fn CLI ejecutas?',
+    optionsEn: [
+      'fn config app <app-name> LOG_LEVEL DEBUG',
+      'docker push LOG_LEVEL=DEBUG',
+      'kubectl expose app LOG_LEVEL',
+      'oci vault secret create LOG_LEVEL'
+    ],
+    optionsEs: [
+      'fn config app <app-name> LOG_LEVEL DEBUG',
+      'docker push LOG_LEVEL=DEBUG',
+      'kubectl expose app LOG_LEVEL',
+      'oci vault secret create LOG_LEVEL'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      '`fn config app` injects application-wide environment variables into all functions in that application without rebuilding or redeploying images.',
+    explanationEsKid:
+      '¡Bien! `fn config app` cambia el ajuste para todo el equipo de funciones sin tener que reconstruir el contenedor.'
+  },
+  {
+    id: 'en-25',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'Your public API exposed via OCI API Gateway must offer two subscription tiers: Free clients (100 requests/day) and Gold clients (50,000 requests/day), each identified by an API Key. Which API Gateway feature should you configure?',
+    questionEs:
+      'Tu API pública en OCI API Gateway debe ofrecer dos planes: clientes Gratis (100 peticiones/día) y clientes Oro (50,000 peticiones/día), identificados por una API Key. ¿Qué funcionalidad de API Gateway configuras?',
+    optionsEn: [
+      'API Gateway Usage Plans with entitlements and subscribers',
+      'Stock Response Backend',
+      'OCI Events Rules',
+      'Flannel Overlay CNI'
+    ],
+    optionsEs: [
+      'API Gateway Usage Plans con cuotas (entitlements) y suscriptores',
+      'Stock Response Backend',
+      'Reglas de OCI Events',
+      'Flannel Overlay CNI'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'API Gateway Usage Plans let you define tiered rate limits and quotas per subscriber/API key.',
+    explanationEsKid:
+      '¡Exacto! Usage Plans son las pulseras del parque: pulsera verde (100 juegos) vs. pulsera dorada (50,000 juegos).'
+  },
+  {
+    id: 'en-26',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'Your API Gateway needs to validate a proprietary custom token format (not a standard JWT) before forwarding requests to an OKE backend. What should you configure on the API Gateway deployment?',
+    questionEs:
+      'Tu API Gateway necesita validar un formato de token propietario personalizado (no es un JWT estándar) antes de reenviar peticiones a OKE. ¿Qué debes configurar en el Deployment de API Gateway?',
+    optionsEn: [
+      'An OCI Authorizer Function attached to the API Gateway Authentication policy',
+      'A CORS wildcard policy',
+      'An OCI Block Volume',
+      'An OCI Audit Log rule'
+    ],
+    optionsEs: [
+      'Una OCI Authorizer Function conectada a la política de Autenticación del API Gateway',
+      'Una política CORS comodín',
+      'Un OCI Block Volume',
+      'Una regla de OCI Audit Log'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'When standard JWT validation is insufficient, API Gateway delegates custom token verification to an Oracle Function acting as an Authorizer Function.',
+    explanationEsKid:
+      '¡Crack! Si el pase VIP es inventado por ti y no es JWT estándar, pones a una **Authorizer Function** en la puerta para revisarlo.'
+  },
+  {
+    id: 'en-27',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'During planned backend maintenance, you want an OCI API Gateway route (`/v1/checkout`) to immediately return HTTP 503 with a static JSON message without calling any backend server or function. Which backend type should you select?',
+    questionEs:
+      'Durante un mantenimiento planificado, quieres que una ruta de OCI API Gateway (`/v1/checkout`) devuelva inmediatamente HTTP 503 con un JSON fijo sin llamar a ningún servidor ni función. ¿Qué tipo de backend eliges?',
+    optionsEn: [
+      'STOCK_RESPONSE_BACKEND',
+      'ORACLE_FUNCTIONS_BACKEND',
+      'HTTP_BACKEND',
+      'OCI_QUEUE_BACKEND'
+    ],
+    optionsEs: [
+      'STOCK_RESPONSE_BACKEND',
+      'ORACLE_FUNCTIONS_BACKEND',
+      'HTTP_BACKEND',
+      'OCI_QUEUE_BACKEND'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      '`STOCK_RESPONSE_BACKEND` returns static HTTP status codes, headers, and bodies directly from API Gateway—ideal for maintenance notices or API mocking.',
+    explanationEsKid:
+      '¡Súper! Stock Response es colgar un letrero de "Volvemos en 5 minutos" directamente en la puerta sin molestar a nadie adentro.'
+  },
+  {
+    id: 'en-28',
+    domain: 'Testing & Securing',
+    questionEn:
+      'A regulated financial institution requires its OCI Vault Master Encryption Keys to reside inside a physically isolated, single-tenant HSM partition dedicated exclusively to their organization. Which Vault type is required?',
+    questionEs: [
+      'Una institución financiera regulada exige que sus llaves maestras de OCI Vault vivan dentro de una partición HSM físicamente aislada y dedicada exclusivamente a su organización. ¿Qué tipo de Vault se requiere?'
+    ][0],
+    optionsEn: [
+      'Virtual Private Vault',
+      'Default Vault',
+      'Software-Protected Vault',
+      'OCI Object Storage Bucket'
+    ],
+    optionsEs: [
+      'Virtual Private Vault',
+      'Default Vault',
+      'Vault protegido por Software',
+      'Bucket de OCI Object Storage'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'Virtual Private Vault provides an isolated, single-tenant HSM partition, whereas Default Vault uses a shared multi-tenant HSM partition.',
+    explanationEsKid:
+      '¡Exacto! Virtual Private Vault es tener tu propio edificio de banco exclusivo solo para ti (partición HSM dedicada).'
+  },
+  {
+    id: 'en-29',
+    domain: 'Testing & Securing',
+    questionEn:
+      'Your microservice fetches a database password from OCI Vault Secrets. How does OCI Vault support zero-downtime password rotation without breaking running applications?',
+    questionEs:
+      'Tu microservicio lee una contraseña de base de datos desde OCI Vault Secrets. ¿Cómo soporta OCI Vault la rotación de contraseñas sin caída ni romper las apps en ejecución?',
+    optionsEn: [
+      'By creating new Secret Versions (`CURRENT`, `PENDING`, `DEPRECATED`) so apps can dynamically retrieve the latest version via SDK.',
+      'By deleting the Vault and recreating it every month.',
+      'By emailing the new password to every Pod.',
+      'By storing the password in a public OCIR tag.'
+    ],
+    optionsEs: [
+      'Creando nuevas Secret Versions (`CURRENT`, `PENDING`, `DEPRECATED`) para que las apps recuperen la versión vigente vía SDK.',
+      'Borrando el Vault y creándolo de nuevo cada mes.',
+      'Enviando la contraseña nueva por correo a cada Pod.',
+      'Guardando la contraseña en un tag público de OCIR.'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'OCI Vault Secrets maintain versioned stages (`CURRENT`, `PENDING`, `PREVIOUS`, `DEPRECATED`), allowing smooth credential rotation with zero downtime.',
+    explanationEsKid:
+      '¡Muy bien! Las versiones de secretos te dejan cambiar la llave de la caja fuerte con suavidad sin apagar tu aplicación.'
+  },
+  {
+    id: 'en-30',
+    domain: 'Testing & Securing',
+    questionEn:
+      'You need automatic mutual TLS (mTLS) encryption, traffic shifting, and service-to-service access policies across 25 microservices running on OKE without modifying any application source code. What should you deploy?',
+    questionEs:
+      'Necesitas cifrado mutual TLS (mTLS) automático, desvío de tráfico y políticas de acceso entre 25 microservicios en OKE sin modificar el código fuente de las apps. ¿Qué debes desplegar?',
+    optionsEn: [
+      'A Service Mesh (such as OCI Service Mesh / Istio sidecar proxies)',
+      'OCI Queue Dead-Letter Queue',
+      'OCI Cloud Shell',
+      'OCI File Storage Service'
+    ],
+    optionsEs: [
+      'Un Service Mesh (como OCI Service Mesh / proxies sidecar Istio)',
+      'Una Dead-Letter Queue de OCI Queue',
+      'OCI Cloud Shell',
+      'OCI File Storage Service'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'A Service Mesh injects sidecar proxies alongside Pods to handle mTLS, traffic routing, retries, and observability transparently without code changes.',
+    explanationEsKid:
+      '¡Genial! El Service Mesh pone un escolta sidecar al lado de cada microservicio que cifra todo con mTLS sin tocar tu código.'
+  },
+  {
+    id: 'en-31',
+    domain: 'Cloud Native Fundamentals',
+    questionEn:
+      'A developer needs to quickly expose tables and stored procedures in an OCI Autonomous Database as secure RESTful JSON APIs with minimal custom backend code. Which Oracle technology is designed for this?',
+    questionEs:
+      'Un desarrollador necesita exponer rápidamente tablas y procedimientos de una OCI Autonomous Database como APIs REST/JSON seguras con mínimo código backend. ¿Qué tecnología de Oracle está diseñada para esto?',
+    optionsEn: [
+      'Oracle REST Data Services (ORDS)',
+      'Flannel CNI',
+      'Kubernetes Cluster Autoscaler',
+      'OCI Bastion'
+    ],
+    optionsEs: [
+      'Oracle REST Data Services (ORDS)',
+      'Flannel CNI',
+      'Kubernetes Cluster Autoscaler',
+      'OCI Bastion'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'ORDS is built into Autonomous Database and turns relational tables, views, and PL/SQL into HTTPS REST endpoints automatically.',
+    explanationEsKid:
+      '¡Exacto! ORDS es la ventanilla exprés pegada a la base de datos que convierte tus tablas en APIs REST en segundos.'
+  },
+  {
+    id: 'en-32',
+    domain: 'Cloud Native Fundamentals',
+    questionEn:
+      'An OKE microservice in a private subnet must upload large backups to OCI Object Storage while keeping all traffic strictly inside the Oracle backbone network (never traversing the public internet). Which gateway is required?',
+    questionEs:
+      'Un microservicio en OKE dentro de una subnet privada debe subir respaldos grandes a OCI Object Storage manteniendo todo el tráfico estrictamente dentro de la red privada de Oracle (sin salir a internet). ¿Qué gateway se requiere?',
+    optionsEn: [
+      'Service Gateway',
+      'Internet Gateway',
+      'NAT Gateway',
+      'Public Load Balancer'
+    ],
+    optionsEs: [
+      'Service Gateway',
+      'Internet Gateway',
+      'NAT Gateway',
+      'Load Balancer Público'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'A Service Gateway routes traffic from private subnets directly to OCI services (Object Storage, Vault, OCIR) over the private Oracle network.',
+    explanationEsKid:
+      '¡Súper! Service Gateway es el túnel secreto directo al almacén de Oracle sin pisar internet.'
+  },
+  {
+    id: 'en-33',
+    domain: 'Cloud Native Fundamentals',
+    questionEn:
+      'In OCI DevOps, your CI/CD Deployment Pipeline must pause before promoting a release to Production OKE so a release manager can review and sign off. Which Deployment Pipeline stage do you add?',
+    questionEs:
+      'En OCI DevOps, tu Deployment Pipeline debe pausarse antes de publicar en OKE de Producción para que un encargado revise y apruebe el lanzamiento. ¿Qué etapa agregas al pipeline?',
+    optionsEn: [
+      'Approval Stage',
+      'Managed Build Stage',
+      'Docker Login Stage',
+      'Flannel Stage'
+    ],
+    optionsEs: [
+      'Approval Stage (Etapa de Aprobación)',
+      'Managed Build Stage',
+      'Docker Login Stage',
+      'Flannel Stage'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'OCI DevOps Deployment Pipelines support manual Approval Stages to gate production deployments until authorized reviewers approve.',
+    explanationEsKid:
+      '¡Bien! La Approval Stage es el botón rojo de "Espera permiso del jefe antes de lanzar el cohete a producción".'
+  },
+  {
+    id: 'en-34',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'You need to run a single containerized batch script that executes for 40 minutes every night without managing servers or setting up a Kubernetes cluster. Which OCI service is the simplest fit?',
+    questionEs:
+      'Necesitas correr un único script en contenedor que dura 40 minutos cada noche sin administrar servidores ni montar un clúster de Kubernetes. ¿Qué servicio de OCI es la opción más simple?',
+    optionsEn: [
+      'OCI Container Instances',
+      'OCI Functions (max timeout 5 minutes)',
+      'Manual Bare Metal server',
+      'OCI API Gateway'
+    ],
+    optionsEs: [
+      'OCI Container Instances',
+      'OCI Functions (timeout máximo 5 minutos)',
+      'Servidor Bare Metal manual',
+      'OCI API Gateway'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'OCI Functions has a 300-second (5-minute) max timeout. OCI Container Instances runs serverless containers of any duration without Kubernetes.',
+    explanationEsKid:
+      '¡Ojo con el límite! Functions solo dura máximo 5 minutos; para un contenedor de 40 minutos sin Kubernetes, usa **OCI Container Instances**.'
+  },
+  {
+    id: 'en-35',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'A Kubernetes Pod on OKE takes 30 seconds to warm up its cache on startup. During those 30 seconds, the Service sends live traffic to it, causing HTTP 500 errors. Which probe fixes this?',
+    questionEs:
+      'Un Pod en OKE tarda 30 segundos en calentar su caché al arrancar. Durante esos 30 segundos, el Service ya le manda tráfico y da errores HTTP 500. ¿Qué sonda corrige esto?',
+    optionsEn: [
+      'readinessProbe',
+      'livenessProbe only',
+      'imagePullSecrets',
+      'Cluster Autoscaler'
+    ],
+    optionsEs: [
+      'readinessProbe',
+      'Solo livenessProbe',
+      'imagePullSecrets',
+      'Cluster Autoscaler'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'A `readinessProbe` prevents Kubernetes from routing Service traffic to the Pod until it signals it is ready to serve requests.',
+    explanationEsKid:
+      '¡Exacto! `readinessProbe` le avisa al mesero cuándo el plato ya está listo para servir sin mandar clientes antes de tiempo.'
+  },
+  {
+    id: 'en-36',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'Which OCI CLI command generates and saves the kubeconfig file needed for `kubectl` to authenticate with an OKE cluster?',
+    questionEs:
+      '¿Qué comando de OCI CLI genera y guarda el archivo kubeconfig necesario para que `kubectl` se autentique con un clúster OKE?',
+    optionsEn: [
+      'oci ce cluster create-kubeconfig --cluster-id <OCID> --file $HOME/.kube/config',
+      'docker login ocir.io --kubeconfig',
+      'fn init --kubeconfig',
+      'kubectl create vault-secret'
+    ],
+    optionsEs: [
+      'oci ce cluster create-kubeconfig --cluster-id <OCID> --file $HOME/.kube/config',
+      'docker login ocir.io --kubeconfig',
+      'fn init --kubeconfig',
+      'kubectl create vault-secret'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      '`oci ce cluster create-kubeconfig` builds the local kubeconfig file configured with OCI IAM token authentication for `kubectl`.',
+    explanationEsKid:
+      '¡Acertaste! `oci ce cluster create-kubeconfig` te entrega el mapa oficial para que `kubectl` pueda darle órdenes a tu barco OKE.'
+  },
+  {
+    id: 'en-37',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'You want to minimize the size and security attack surface of your Java/Node.js container image before pushing it to OCIR. Which Dockerfile technique should you use?',
+    questionEs:
+      'Quieres reducir al mínimo el tamaño y la superficie de ataque de tu imagen Docker antes de subirla a OCIR. ¿Qué técnica de Dockerfile debes usar?',
+    optionsEn: [
+      'Multi-stage Docker builds copying only the compiled artifact into a minimal runtime base image',
+      'Installing all build compilers and debug tools inside the final production image',
+      'Running every container as root with `--privileged`',
+      'Disabling layer caching permanently'
+    ],
+    optionsEs: [
+      'Multi-stage Docker builds copiando solo el artefacto compilado a una imagen base mínima',
+      'Instalar todos los compiladores y herramientas de depuración en la imagen final de producción',
+      'Correr cada contenedor como root con `--privileged`',
+      'Desactivar la caché de capas permanentemente'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'Multi-stage builds discard build-time dependencies and ship only the lean runtime artifact in a minimal base image (e.g., distroless/alpine).',
+    explanationEsKid:
+      '¡Muy bien! Multi-stage es cocinar en una cocina grande pero llevar a la fiesta solo la cajita ligera del pastel, sin las ollas sucias.'
+  },
+  {
+    id: 'en-38',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'In OCI Streaming, a new analytics consumer group wants to read all existing messages currently retained in a stream starting from the very oldest available record. Which cursor type should it create?',
+    questionEs:
+      'En OCI Streaming, un nuevo grupo de consumidores quiere leer TODOS los mensajes retenidos en un stream comenzando desde el registro más antiguo disponible. ¿Qué tipo de cursor debe crear?',
+    optionsEn: ['TRIM_HORIZON', 'LATEST', 'DEAD_LETTER', 'STOCK_RESPONSE'],
+    optionsEs: ['TRIM_HORIZON', 'LATEST', 'DEAD_LETTER', 'STOCK_RESPONSE'],
+    correctIndex: 0,
+    explanationEn:
+      '`TRIM_HORIZON` positions the cursor at the oldest available message in the partition; `LATEST` reads only new messages arriving after cursor creation.',
+    explanationEsKid:
+      '¡Súper! `TRIM_HORIZON` empieza desde el principio del río de datos; `LATEST` solo mira lo nuevo que llegue a partir de ahora.'
+  },
+  {
+    id: 'en-39',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'A system must broadcast a single critical alert simultaneously to an ops email list, a Slack channel, PagerDuty, and an HTTPS webhook (fan-out pub/sub). Which OCI service is designed for this?',
+    questionEs:
+      'Un sistema debe enviar una sola alerta crítica simultáneamente a correos de operaciones, Slack, PagerDuty y un webhook HTTPS (modelo pub/sub fan-out). ¿Qué servicio de OCI está diseñado para esto?',
+    optionsEn: [
+      'OCI Notifications Service',
+      'OCI Queue Service',
+      'OCI Block Volume',
+      'OCI Registry (OCIR)'
+    ],
+    optionsEs: [
+      'OCI Notifications Service',
+      'OCI Queue Service',
+      'OCI Block Volume',
+      'OCI Registry (OCIR)'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'OCI Notifications implements fan-out pub/sub Topics with subscriptions to Email, Slack, PagerDuty, SMS, HTTPS endpoints, and OCI Functions.',
+    explanationEsKid:
+      '¡Exacto! El megáfono que avisa a muchos destinos a la vez (email, Slack, webhook) es **OCI Notifications**.'
+  },
+  {
+    id: 'en-40',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'Your API Gateway backend serves product catalog data that rarely changes, and high GET traffic is causing unnecessary Oracle Function invocations. How can you reduce latency and invocations natively in API Gateway?',
+    questionEs:
+      'Tu backend detrás de API Gateway sirve un catálogo que casi no cambia, y mucho tráfico GET provoca invocaciones innecesarias a Oracle Functions. ¿Cómo reduces latencia e invocaciones nativamente en API Gateway?',
+    optionsEn: [
+      'Enable Response Caching policy on the API Gateway route.',
+      'Increase the Function timeout to 300 seconds.',
+      'Switch from HTTPS to HTTP.',
+      'Replace API Gateway with OCI Audit Logs.'
+    ],
+    optionsEs: [
+      'Habilitar la política de Response Caching en la ruta del API Gateway.',
+      'Aumentar el timeout de la función a 300 segundos.',
+      'Cambiar de HTTPS a HTTP.',
+      'Reemplazar API Gateway por OCI Audit Logs.'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'API Gateway Response Caching serves repeated GET requests directly from cache, reducing backend load and invocation costs.',
+    explanationEsKid:
+      '¡Genial! Con Response Caching el portero entrega el folleto repetido de su bolsillo sin despertar a la función cada vez.'
+  },
+  {
+    id: 'en-41',
+    domain: 'Serverless Technologies',
+    questionEn:
+      'When an API Gateway Rate Limiting policy is exceeded by a client, which HTTP status code does OCI API Gateway return?',
+    questionEs:
+      'Cuando un cliente supera el límite de velocidad (Rate Limiting) configurado en OCI API Gateway, ¿qué código de estado HTTP devuelve?',
+    optionsEn: [
+      '429 Too Many Requests',
+      '200 OK',
+      '301 Moved Permanently',
+      '404 Not Found'
+    ],
+    optionsEs: [
+      '429 Too Many Requests',
+      '200 OK',
+      '301 Moved Permanently',
+      '404 Not Found'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'API Gateway enforces throttling by returning HTTP `429 Too Many Requests` when a client exceeds the configured request rate.',
+    explanationEsKid:
+      '¡Exacto! El código `429` es el cartel de "¡Alto, vas demasiado rápido, espera un segundo!".'
+  },
+  {
+    id: 'en-42',
+    domain: 'Testing & Securing',
+    questionEn:
+      'You want to release a new version of an application with zero downtime and instant rollback by maintaining two identical production environments and switching all traffic at once. Which strategy is this?',
+    questionEs:
+      'Quieres lanzar una nueva versión con cero tiempo de caída y vuelta atrás instantánea manteniendo dos entornos de producción idénticos y cambiando todo el tráfico de golpe. ¿Qué estrategia es?',
+    optionsEn: [
+      'Blue/Green Deployment',
+      'Canary Deployment',
+      'Recreate Deployment',
+      'Rolling Update'
+    ],
+    optionsEs: [
+      'Despliegue Blue/Green',
+      'Despliegue Canary',
+      'Despliegue Recreate',
+      'Rolling Update'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'Blue/Green maintains two full environments (Blue = current, Green = new) for an instant cutover and instant rollback.',
+    explanationEsKid:
+      '¡Súper! Dos escenarios listos y cambiar el reflector de golpe con vuelta atrás en 1 segundo = **Blue/Green**.'
+  },
+  {
+    id: 'en-43',
+    domain: 'Testing & Securing',
+    questionEn:
+      'Which testing practice intentionally injects controlled failures—such as killing Pods or adding network latency—to verify that a cloud-native system recovers gracefully?',
+    questionEs:
+      '¿Qué práctica de pruebas inyecta fallos controlados a propósito —como matar Pods o agregar latencia de red— para comprobar que un sistema cloud-native se recupera bien?',
+    optionsEn: [
+      'Chaos Engineering / Chaos Testing',
+      'Unit Testing',
+      'Static Code Analysis (SAST)',
+      'Spell Checking'
+    ],
+    optionsEs: [
+      'Chaos Engineering / Chaos Testing',
+      'Pruebas Unitarias',
+      'Análisis Estático (SAST)',
+      'Revisión Ortográfica'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'Chaos Engineering validates system resilience, self-healing, and circuit breakers by injecting real-world faults in a controlled manner.',
+    explanationEsKid:
+      '¡Exacto! Probar si tu cohete de papel resiste un ventilador encendido a propósito es **Chaos Testing**.'
+  },
+  {
+    id: 'en-44',
+    domain: 'Testing & Securing',
+    questionEn:
+      'A Compute VM running a Spring Boot app needs to read files from OCI Object Storage without storing API signing keys on disk. Which IAM authentication mechanism should be used?',
+    questionEs:
+      'Una VM Compute corriendo una app Spring Boot necesita leer archivos de OCI Object Storage sin guardar llaves API en disco. ¿Qué mecanismo de autenticación IAM debe usarse?',
+    optionsEn: [
+      'Instance Principal + Dynamic Group + IAM Policy',
+      'Hardcoded user password in application.properties',
+      'Public pre-authenticated URL for the entire tenancy',
+      'Auth Token in a Git commit'
+    ],
+    optionsEs: [
+      'Instance Principal + Dynamic Group + IAM Policy',
+      'Contraseña escrita en application.properties',
+      'URL pública para todo el tenancy',
+      'Auth Token dentro de un commit en Git'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'Compute instances authenticate to OCI APIs without static keys using Instance Principals paired with a Dynamic Group and IAM Policy.',
+    explanationEsKid:
+      '¡Perfecto! Recuerda la regla: VM = **Instance Principal**, OCI Function = **Resource Principal**, Pod en OKE = **Workload Identity**.'
+  },
+  {
+    id: 'en-45',
+    domain: 'Testing & Securing',
+    questionEn:
+      'How does OCI Vault Envelope Encryption protect large application datasets efficiently?',
+    questionEs:
+      '¿Cómo protege eficientemente el cifrado por sobre (Envelope Encryption) de OCI Vault grandes volúmenes de datos?',
+    optionsEn: [
+      'A Master Encryption Key (MEK) encrypts a Data Encryption Key (DEK), and the DEK encrypts the actual data.',
+      'It encodes all files in Base64 without any key.',
+      'It sends the entire database over HTTP to the HSM for every single row.',
+      'It disables TLS to save CPU.'
+    ],
+    optionsEs: [
+      'Una Master Encryption Key (MEK) cifra una Data Encryption Key (DEK), y la DEK cifra los datos reales.',
+      'Codifica todos los archivos en Base64 sin ninguna llave.',
+      'Envía toda la base de datos por HTTP al HSM por cada fila.',
+      'Desactiva TLS para ahorrar CPU.'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'In Envelope Encryption, the MEK stays safely inside OCI Vault KMS and encrypts the DEK, while the DEK performs fast local data encryption.',
+    explanationEsKid:
+      '¡Brillante! La llave maestra (MEK) nunca sale de la bóveda; solo cierra el sobre donde viaja la llave de trabajo (DEK).'
+  },
+  {
+    id: 'en-46',
+    domain: 'Monitoring & Troubleshooting',
+    questionEn:
+      'You added `console.log()` statements inside your OCI Function, invoked it successfully, but no logs appear in OCI Logging. What must you enable?',
+    questionEs:
+      'Agregaste `console.log()` dentro de tu OCI Function, la invocaste con éxito, pero no aparece ningún log en OCI Logging. ¿Qué debes habilitar?',
+    optionsEn: [
+      'Enable Invocation Logs (Service Logs) on the OCI Functions Application.',
+      'Enable Provisioned Concurrency.',
+      'Create an OCI Queue.',
+      'Attach an Internet Gateway to the subnet.'
+    ],
+    optionsEs: [
+      'Habilitar los Invocation Logs (Service Logs) en la Application de OCI Functions.',
+      'Habilitar Provisioned Concurrency.',
+      'Crear una OCI Queue.',
+      'Conectar un Internet Gateway a la subnet.'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'Function stdout/stderr output is captured in OCI Logging only after enabling the Function Invocation Service Log on its Application.',
+    explanationEsKid:
+      '¡Bien! Si no enciendes los **Invocation Logs** en tu Application de Functions, tus `console.log()` no se guardan en el diario.'
+  },
+  {
+    id: 'en-47',
+    domain: 'Monitoring & Troubleshooting',
+    questionEn:
+      'You want to trigger an automated Slack alert whenever your API Gateway `5xx` error count exceeds 5 errors in a 1-minute window. Which two OCI services do you combine?',
+    questionEs:
+      'Quieres disparar una alerta automática en Slack cada vez que los errores `5xx` de tu API Gateway superen 5 en 1 minuto. ¿Qué dos servicios de OCI combinas?',
+    optionsEn: [
+      'OCI Monitoring (Alarm with MQL query) + OCI Notifications (Topic with Slack subscription)',
+      'OCI Vault + OCIR',
+      'OCI DevOps + OCI File Storage',
+      'OCI Bastion + OCI Queue'
+    ],
+    optionsEs: [
+      'OCI Monitoring (Alarma con consulta MQL) + OCI Notifications (Topic suscrito a Slack)',
+      'OCI Vault + OCIR',
+      'OCI DevOps + OCI File Storage',
+      'OCI Bastion + OCI Queue'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'OCI Monitoring evaluates MQL queries and fires Alarms to an OCI Notifications Topic, which delivers the alert to Slack, Email, or PagerDuty.',
+    explanationEsKid:
+      '¡Exacto! Monitoring mira el tablero con MQL y toca la sirena de **OCI Notifications** hacia Slack.'
+  },
+  {
+    id: 'en-48',
+    domain: 'Monitoring & Troubleshooting',
+    questionEn:
+      'An auditor asks who deleted an OKE cluster yesterday at 14:00 UTC. Which OCI Logging category automatically records every control-plane API call made in your tenancy?',
+    questionEs:
+      'Un auditor pregunta quién eliminó un clúster OKE ayer a las 14:00 UTC. ¿Qué categoría de OCI Logging registra automáticamente cada llamada a las APIs de control en tu tenancy?',
+    optionsEn: ['Audit Logs', 'Custom Logs', 'APM Spans', 'Container stdout'],
+    optionsEs: ['Audit Logs', 'Custom Logs', 'APM Spans', 'Container stdout'],
+    correctIndex: 0,
+    explanationEn:
+      'OCI Audit Logs are enabled automatically and cannot be disabled; they capture all control-plane API operations (who did what and when).',
+    explanationEsKid:
+      '¡Perfecto! Las cámaras de seguridad automáticas que graban quién tocó o borró algo en OCI son los **Audit Logs**.'
+  },
+  {
+    id: 'en-49',
+    domain: 'Containerization & OKE',
+    questionEn:
+      'An OKE consumer microservice processes messages from OCI Streaming and needs to scale Pods dynamically based on stream lag—and scale down to 0 Pods when idle. Which open-source Kubernetes tool integrates with OCI Monitoring metrics for this?',
+    questionEs:
+      'Un microservicio consumidor en OKE procesa mensajes de OCI Streaming y debe escalar Pods dinámicamente según el retraso del stream (y bajar a 0 Pods cuando esté inactivo). ¿Qué herramienta Kubernetes se integra con métricas de OCI Monitoring para esto?',
+    optionsEn: [
+      'KEDA (Kubernetes Event-driven Autoscaling)',
+      'Docker Compose',
+      'OCI Cloud Shell',
+      'Flannel CNI'
+    ],
+    optionsEs: [
+      'KEDA (Kubernetes Event-driven Autoscaling)',
+      'Docker Compose',
+      'OCI Cloud Shell',
+      'Flannel CNI'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'KEDA enables event-driven Pod autoscaling (including scale-to-zero) based on queue depth or stream lag metrics.',
+    explanationEsKid:
+      '¡Genial! **KEDA** mira la fila de mensajes y sube o baja tus Pods hasta 0 cuando no hay trabajo.'
+  },
+  {
+    id: 'en-50',
+    domain: 'Testing & Securing',
+    questionEn:
+      'You need to apply firewall ingress rules ONLY to a specific group of backend Compute/OKE resources without affecting other unrelated resources sharing the same VCN subnet. What should you use?',
+    questionEs:
+      'Necesitas aplicar reglas de firewall de entrada SOLO a un grupo específico de recursos backend sin afectar otros recursos que comparten la misma subnet de VCN. ¿Qué debes usar?',
+    optionsEn: [
+      'Network Security Groups (NSGs)',
+      'Subnet-wide Security Lists only',
+      'Internet Gateway',
+      'OCI Notifications'
+    ],
+    optionsEs: [
+      'Network Security Groups (NSGs)',
+      'Solo Security Lists de toda la subnet',
+      'Internet Gateway',
+      'OCI Notifications'
+    ],
+    correctIndex: 0,
+    explanationEn:
+      'NSGs attach directly to specific VNICs/resources (or Pods in VCN-Native OKE), whereas Security Lists apply broadly to every resource in a subnet.',
+    explanationEsKid:
+      '¡10/10! Un **NSG** es un guardaespaldas personal solo para los recursos elegidos, no una reja para toda la cuadra.'
   }
 ];
+

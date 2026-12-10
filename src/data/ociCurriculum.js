@@ -94,6 +94,22 @@ export const WORLDS = [
           'Trampa clásica: colocar un Internet Gateway en una subnet privada para que una Function o Pod descargue librerías de npm/PyPI. Una subnet privada NO tiene IPs públicas, así que necesita un NAT Gateway (salida a internet) o un Service Gateway (tráfico privado a servicios OCI).',
         memoryTrick:
           'Subnet privada -> Internet = NAT Gateway. Subnet privada -> Servicios OCI (Object Storage/OCIR/Vault) = Service Gateway.'
+      },
+      {
+        id: 'cn-ords-helidon',
+        officialName: 'Cloud-Native Oracle Ecosystem: ORDS, Helidon & GraalVM',
+        emoji: '☕',
+        tags: ['ords', 'helidon', 'graalvm', 'autonomous database', 'rest'],
+        kidExplanation:
+          'Oracle tiene herramientas súper rápidas para crear microservicios modernos: **ORDS** convierte tus tablas de Oracle Autonomous Database en APIs REST en segundos sin escribir backend; **Helidon** es un marco ligero de Java para microservicios, y **GraalVM** compila tu código en un rayo que arranca en milisegundos.',
+        analogy:
+          'ORDS es una ventanilla exprés pegada directo a la base de datos para pedir datos por HTTP; Helidon + GraalVM son tenis con cohetes para que Java corra súper liviano en contenedores y Functions.',
+        deepDive:
+          '**ORDS (Oracle REST Data Services)** expone tablas, vistas y procedimientos de Autonomous Database como endpoints HTTPS REST/JSON (y soporta SODA para documentos JSON). **Helidon** (SE reactivo y MP MicroProfile) está optimizado para microservicios en OKE con soporte nativo para OpenTelemetry, health checks y métricas. **GraalVM Native Image** compila aplicaciones Java a binarios nativos de muy baja memoria y arranque casi instantáneo (ideal para reducir Cold Starts en OCI Functions).',
+        examTrap:
+          'Trampa clásica: escribir una capa completa de microservicios CRUD solo para exponer tablas de Autonomous Database por REST cuando la pregunta busca la forma más rápida y con menos código: eso es **ORDS**.',
+        memoryTrick:
+          'Exponer Oracle DB como REST sin código = **ORDS**. Microservicios Java ligeros en OCI = **Helidon + GraalVM**.'
       }
     ],
     quiz: [
@@ -326,6 +342,22 @@ export const WORLDS = [
           'Trampa clásica: elegir OCI Functions para un proceso de larga duración (ej. 45 minutos procesando video) o elegir OKE cuando el requisito dice "correr un contenedor simple con mínimo esfuerzo operativo y sin administrar Kubernetes". Ahí gana **OCI Container Instances**.',
         memoryTrick:
           'Contenedor 24/7 o tarea larga SIN Kubernetes y SIN administrar VMs = **OCI Container Instances**.'
+      },
+      {
+        id: 'cnt-stateful-daemon',
+        officialName: 'Kubernetes Workloads: Deployments vs. StatefulSets vs. DaemonSets',
+        emoji: '🏗️',
+        tags: ['statefulset', 'daemonset', 'deployment', 'cronjob', 'job', 'oke'],
+        kidExplanation:
+          'No todos los Pods son iguales en Kubernetes: usa **Deployment** para apps sin memoria (como páginas web clonables), **StatefulSet** para apps que necesitan nombre fijo y disco propio (como bases de datos), y **DaemonSet** cuando quieres que haya exactamente 1 agente en CADA barco (Worker Node).',
+        analogy:
+          'Deployment = meseros intercambiables; StatefulSet = cuartos de hotel numerados (Cuarto 0, Cuarto 1) donde cada huésped conserva su propia maleta; DaemonSet = un guardia de seguridad parado obligatoriamente en cada piso del edificio.',
+        deepDive:
+          'En OKE: **Deployment** crea Pods stateless intercambiables con nombres aleatorios. **StatefulSet** garantiza identidad de red estable (`app-0`, `app-1`), orden secuencial de arranque/parada y un `PersistentVolumeClaim` dedicado por réplica. **DaemonSet** ejecuta una copia del Pod en cada Worker Node (ej. recolectores de logs Fluentd o agentes de monitoreo; recuerda que NO corren en Virtual Nodes). **Job / CronJob** ejecutan tareas puntuales o programadas hasta completarse.',
+        examTrap:
+          'Trampa clásica: desplegar un clúster de base de datos o Kafka con un `Deployment` normal compartiendo un solo disco. Para cargas con estado e identidad persistente por réplica, siempre es **`StatefulSet`**.',
+        memoryTrick:
+          'Stateless = Deployment | Identidad + disco propio por Pod = StatefulSet | 1 agente por cada nodo = DaemonSet.'
       }
     ],
     quiz: [
@@ -557,6 +589,38 @@ export const WORLDS = [
           'Trampa clásica: usar OCI Notifications como cola de tareas de alto volumen con reintentos complejos o usar OCI Queue para enviar correos a un equipo. Notifications es Pub/Sub fan-out; Queue es cola de tareas worker-to-worker.',
         memoryTrick:
           'Cambio en OCI = Events | Megáfono a varios = Notifications | Fila con ACK/DLQ = Queue | Río Kafka = Streaming.'
+      },
+      {
+        id: 'srv-fn-config',
+        officialName: 'OCI Functions Configuration: `fn config`, Memory/CPU Scaling & Context',
+        emoji: '🎛️',
+        tags: ['fn config', 'memoria', 'cpu', 'context', 'variables de entorno', 'custom dockerfile'],
+        kidExplanation:
+          'Puedes pasarle ajustes a tu función sin tocar ni recompilar el código usando `fn config app` (para todas las funciones de la app) o `fn config function` (solo para una). ¡Y un truco genial: si le das más memoria RAM a tu función, Oracle también le da automáticamente un cerebro (CPU) más rápido!',
+        analogy:
+          'Es como darle una mochila más grande a tu superhéroe: en OCI Functions, mientras más grande es la mochila (RAM), ¡más fuertes se vuelven sus músculos (CPU) al mismo tiempo!',
+        deepDive:
+          'Comandos clave del examen: `fn config app <app-name> <KEY> <VALUE>` y `fn config function <app-name> <fn-name> <KEY> <VALUE>` (nunca para secretos — los secretos van en OCI Vault!). La memoria permitida (128, 256, 512, 1024, 2048 MB) determina proporcionalmente la CPU y el ancho de banda asignados: si una función es lenta por cálculo intensivo de CPU, **aumentar la memoria** la acelera. También puedes usar un `Dockerfile` personalizado con `runtime: docker` en `func.yaml` para lenguajes no nativos.',
+        examTrap:
+          'Trampa clásica: cuando una OCI Function hace mucho cálculo matemático y tarda demasiado, el examen pregunta cómo darle más CPU. En OCI Functions no existe un control separado de CPU: **subir la memoria asignada** sube automáticamente la CPU.',
+        memoryTrick:
+          'Más CPU en OCI Functions = subir **Memoria**. Variables sin recompilar = `fn config app/function`.'
+      },
+      {
+        id: 'srv-apigw-usage-mtls',
+        officialName: 'API Gateway: Usage Plans, Mutual TLS (mTLS) & Response Caching',
+        emoji: '🎟️',
+        tags: ['usage plans', 'mtls', 'api key', 'response caching', 'cuotas', 'api gateway'],
+        kidExplanation:
+          'Con **Usage Plans** puedes vender o repartir boletos (API Keys) con distintos límites: por ejemplo, Plan Gratis (100 llamadas al día) y Plan VIP (10,000 llamadas). Con **mTLS** tanto el cliente como el servidor muestran su certificado digital secreto antes de hablar.',
+        analogy:
+          'Usage Plans son las pulseras del parque: pulsera verde (3 juegos al día) vs. pulsera dorada (juegos ilimitados). mTLS es un saludo secreto de dos vías donde ambos amigos muestran su insignia antes de abrir la puerta.',
+        deepDive:
+          '**Usage Plans** asocian *entitlements* (límites de tasa y cuotas por segundo/minuto/hora/día/mes) con *subscribers* identificados por un **Client/API Key** (en header o query param). **Mutual TLS (mTLS)** exige validación mutua de certificados X.509 entre cliente y Gateway para entornos Zero-Trust. **Response Caching** almacena respuestas repetitivas (GET) para bajar latencia y costo en Functions/OKE.',
+        examTrap:
+          'Trampa clásica: confundir Rate Limiting global con **Usage Plans**. Si el escenario pide dar cuotas diferentes por cliente/suscriptor (ej. Tier Gold vs Tier Silver usando API Keys), la respuesta exacta es **API Gateway Usage Plans**.',
+        memoryTrick:
+          'Cuotas distintas por cliente/tier con API Key = **Usage Plans**. Doble certificado cliente+servidor = **mTLS**.'
       }
     ],
     quiz: [
@@ -746,6 +810,22 @@ export const WORLDS = [
           'Trampa clásica: intentar firmar imágenes de OCIR con una llave simétrica (AES). La firma digital de imágenes en OCI Vault requiere una llave **asimétrica (RSA o ECDSA)**.',
         memoryTrick:
           'Image Signing = Llave **asimétrica** en OCI Vault + Image Verification en OKE. Firewall granular = **NSG**.'
+      },
+      {
+        id: 'sec-vault-types-mesh',
+        officialName: 'Virtual Private Vault vs. Default Vault & OCI Service Mesh (Zero-Trust mTLS)',
+        emoji: '🏰',
+        tags: ['virtual private vault', 'default vault', 'service mesh', 'mtls', 'zero-trust'],
+        kidExplanation:
+          'En OCI Vault puedes usar una bóveda compartida (**Default Vault**) o rentar una bóveda física exclusiva solo para ti (**Virtual Private Vault**). Y dentro de OKE, un **Service Mesh** pone guardias invisibles (sidecars) junto a cada microservicio para cifrar todo con **mTLS** automáticamente sin cambiar tu código.',
+        analogy:
+          'Default Vault es una caja de seguridad dentro de un banco compartido; Virtual Private Vault es tener tu propio edificio de banco con candado único. Service Mesh es darle a cada microservicio un traductor con chaleco antibalas que cifra cada carta.',
+        deepDive:
+          '**Default Vault** aloja llaves en una partición HSM compartida con otros clientes (se paga por llave). **Virtual Private Vault** ofrece una partición HSM física **dedicada y aislada** para un solo cliente (requerido por cumplimiento estricto de bancos/gobierno). En microservicios en OKE, un **Service Mesh** (como Istio / OCI Service Mesh) inyecta proxies sidecar (Envoy) que automatizan **mTLS**, *traffic shifting* (Canary), *retries*, *circuit breaking* y telemetría sin tocar el código de negocio.',
+        examTrap:
+          'Trampa clásica: cuando el examen exige "aislamiento físico en una partición HSM dedicada exclusivamente a tu organización", la respuesta es **Virtual Private Vault**, NO Default Vault.',
+        memoryTrick:
+          'Partición HSM dedicada exclusiva = **Virtual Private Vault**. mTLS automático + Canary sin tocar código en OKE = **Service Mesh**.'
       }
     ],
     quiz: [
