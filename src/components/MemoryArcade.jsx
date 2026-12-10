@@ -10,6 +10,8 @@ import {
 } from './ExamArcadeGames';
 import Arcade3DStage from './Arcade3DStage';
 import CloudRunner3DGame from './CloudRunner3DGame';
+import CloudBlaster3DGame from './CloudBlaster3DGame';
+import ClusterTower3DGame from './ClusterTower3DGame';
 
 const HERO_CHALLENGES = [
   {
@@ -65,14 +67,16 @@ const HERO_CHALLENGES = [
 ];
 
 const GAME_TABS = [
-  { id: 'runner3d', label: '🛸 Piloto 3D (Three.js)' },
+  { id: 'runner3d', label: '🛸 Piloto 3D' },
+  { id: 'blaster3d', label: '🎯 Cañón Láser 3D' },
+  { id: 'tower3d', label: '🏗️ Torre OCI 3D' },
   { id: 'hospital', label: '🏥 Hospital de la Nube' },
   { id: 'twins', label: '⚖️ Duelo de Gemelos' },
   { id: 'lego', label: '🧱 Bloques LEGO CLI' },
   { id: 'traps', label: '💣 Cazador de Trampas' },
   { id: 'balloons', label: '🎈 Explota el Globo' },
   { id: 'rocket', label: '🚀 Arma la Sigla' },
-  { id: 'hero', label: '⚡ Superhéroe al Rescate' }
+  { id: 'hero', label: '⚡ Superhéroe' }
 ];
 
 export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
@@ -153,7 +157,7 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
         </div>
       </div>
 
-      {gameTab !== 'runner3d' && (
+      {gameTab !== 'runner3d' && gameTab !== 'blaster3d' && gameTab !== 'tower3d' && (
         <Arcade3DStage activeGame={gameTab} mood={stageMood} streak={stageStreak} />
       )}
 
@@ -173,6 +177,8 @@ export default function MemoryArcade({ bestArcadeScore, onNewArcadeScore }) {
       </div>
 
       {gameTab === 'runner3d' && <CloudRunner3DGame onScoreEarned={onNewArcadeScore} />}
+      {gameTab === 'blaster3d' && <CloudBlaster3DGame onScoreEarned={onNewArcadeScore} />}
+      {gameTab === 'tower3d' && <ClusterTower3DGame onScoreEarned={onNewArcadeScore} />}
 
       {gameTab === 'hospital' && (
         <CloudHospitalGame onScoreEarned={onNewArcadeScore} onReact={handleStageReact} />
