@@ -1,0 +1,27 @@
+{
+  "name": "oci-developer-quest-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplicación web gamificada para aprender y dominar la certificación 1Z0-1084-26 Oracle Cloud Infrastructure 2026 Developer Professional",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.0",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
